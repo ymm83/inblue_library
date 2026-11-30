@@ -3,7 +3,7 @@
  * Plugin Name: INBLUE Library
  * Plugin URI: https://inblueeditorial.com
  * Description: Catálogo de libros con portada, autores múltiples, ISBN, DOI, PDF (subido o Drive), buscador AJAX y visor embebido.
- * Version: 1.3.8
+ * Version: 1.3.9
  * Author: YMM by INBLUE Editorial
  * Author URI: https://inblueeditorial.com
  * Text Domain: inblue-library
@@ -18,10 +18,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('INBLUE_LIBRARY_VERSION', '1.3.8');
+define('INBLUE_LIBRARY_VERSION', '1.3.9');
 define('INBLUE_LIBRARY_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('INBLUE_LIBRARY_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('INBLUE_LIBRARY_PLUGIN_BASENAME', plugin_basename(__FILE__));
+define('INBLUE_LIBRARY_GOOGLE_VERIFICATION', 'xlbHuO8KXTQ3RJCJhWjmxZJcb_oRGjLpyx5q7AHovIs');
 
 final class Inblue_Library {
 
@@ -49,6 +50,7 @@ final class Inblue_Library {
         require_once INBLUE_LIBRARY_PLUGIN_DIR . 'includes/class-cpt.php';
         require_once INBLUE_LIBRARY_PLUGIN_DIR . 'includes/class-metaboxes.php';
         require_once INBLUE_LIBRARY_PLUGIN_DIR . 'includes/class-search.php';
+        require_once INBLUE_LIBRARY_PLUGIN_DIR . 'includes/class-seo.php';
         require_once INBLUE_LIBRARY_PLUGIN_DIR . 'includes/class-shortcodes.php';
         require_once INBLUE_LIBRARY_PLUGIN_DIR . 'includes/class-gitbook-importer.php';
         require_once INBLUE_LIBRARY_PLUGIN_DIR . 'includes/class-import-export.php';
@@ -61,6 +63,7 @@ final class Inblue_Library {
         add_action('init', array($this, 'init_cpt'), 10);
         add_action('init', array($this, 'load_textdomain'));
         add_action('admin_init', array($this, 'maybe_flush_rewrite_rules'));
+        add_action('wp_head', array($this, 'output_google_verification'));
         register_activation_hook(__FILE__, array($this, 'activate'));
         register_deactivation_hook(__FILE__, array($this, 'deactivate'));
     }
@@ -85,6 +88,7 @@ final class Inblue_Library {
         Inblue_Metaboxes::get_instance();
         Inblue_Search::get_instance();
         Inblue_Library_Shortcodes::get_instance();
+        Inblue_Library_SEO::get_instance();
 
         if (is_admin()) {
             Inblue_Library_Admin::get_instance();
@@ -103,6 +107,10 @@ final class Inblue_Library {
 
     public function deactivate() {
         flush_rewrite_rules();
+    }
+
+    public function output_google_verification() {
+        echo '<meta name="google-site-verification" content="' . esc_attr(INBLUE_LIBRARY_GOOGLE_VERIFICATION) . '" />' . "\n";
     }
 }
 

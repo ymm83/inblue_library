@@ -2,7 +2,7 @@
 
 Plugin de WordPress para gestionar el catálogo de libros de **INBLUE Editorial**: portadas, autores múltiples, ISBN, DOI, PDF (subido o alojado en Google Drive), buscador AJAX, visor embebido, importación desde GitBook y backup/restauración.
 
-- **Versión actual:** 1.3.8
+- **Versión actual:** 1.3.9
 - **Text domain:** `inblue-library`
 - **Autor:** YMM by INBLUE Editorial
 - **Sitio:** <https://inblueeditorial.com>
@@ -21,6 +21,7 @@ Plugin de WordPress para gestionar el catálogo de libros de **INBLUE Editorial*
 - **Gestión de DOIs**: DOI de la página y DOI del PDF, comprobación de coincidencia, edición en lote y relleno automático.
 - **Import / Export** en CSV o ZIP (datos + portadas), con exportación incremental y restauración.
 - **Extracción de portada** desde PDF local (Imagick/Ghostscript) o desde Google Drive.
+- **SEO integrado**: verificación de Google, canonical corregido, meta descripción, datos estructurados `Book` y títulos con autor/colectivo (compatible con Yoast SEO).
 
 ---
 
@@ -260,6 +261,7 @@ inblue_library/
 │   ├── class-cpt.php               # CPT book, taxonomías, rewrites, helpers de fechas/orden
 │   ├── class-metaboxes.php         # Metabox de detalles y guardado
 │   ├── class-search.php            # Búsqueda AJAX, búsqueda SQL y catálogos de filtros
+│   ├── class-seo.php               # Canonical, meta descripción, Schema.org Book y títulos SEO
 │   ├── class-shortcodes.php        # [library_search], [library_grid], [library_featured]
 │   ├── class-gitbook-importer.php  # Importación y comprobación de libros en GitBook
 │   └── class-import-export.php     # Exportación ZIP/CSV e importación
@@ -310,6 +312,21 @@ add_filter('inblue_library_featured_limit', function () {
 
 ---
 
+## SEO
+
+La clase `Inblue_Library_SEO` (`includes/class-seo.php`) se encarga de:
+
+- **Verificación de Google**: la constante `INBLUE_LIBRARY_GOOGLE_VERIFICATION` se imprime como `<meta name="google-site-verification">` en el `<head>`.
+- **Canonical y `og:url`**: usan la URL real del libro (`/{biblioteca}/{categoría}/{libro}/`), no la antigua `/library/...`.
+- **Meta descripción**: se construye con el subtítulo y el resumen del libro (máx. 160 caracteres). Si hay una descripción manual en Yoast, se respeta.
+- **Título**: `Título - Autor - Categoría - Editorial`. Con varios autores se muestra el primero seguido de **«y colectivo»**. La categoría solo se incluye si el título no supera los 65 caracteres.
+- **Schema.org `Book`**: autor(es), ISBN, número de páginas, idioma, editorial, fecha de publicación, portada y formato eBook.
+- **`noindex, follow`** en las URLs filtradas de la biblioteca (`?q=`, `?category=`, `?year=`) para evitar contenido duplicado.
+
+Todos los filtros de Yoast (`wpseo_*`) solo se aplican si Yoast SEO está activo; además hay respaldo para el núcleo de WordPress. **El sitemap no lo genera el plugin**: con Yoast activo se sirve en `/sitemap_index.xml` e incluye `book-sitemap.xml`.
+
+---
+
 ## Notas de desarrollo
 
 - **Sin build step**: PHP, CSS y JS se sirven tal cual. No hay `composer.json`, `package.json` ni pipeline de compilación.
@@ -331,7 +348,7 @@ add_filter('inblue_library_featured_limit', function () {
 
 ## Estado del proyecto
 
-Versión **1.3.8**. Para cambios de versión, actualiza de forma conjunta:
+Versión **1.3.9**. Para cambios de versión, actualiza de forma conjunta:
 
 1. La cabecera `Version` de `inblue_library.php`.
 2. La constante `INBLUE_LIBRARY_VERSION`.
