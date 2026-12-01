@@ -21,7 +21,7 @@ Plugin de WordPress para gestionar el catálogo de libros de **INBLUE Editorial*
 - **Gestión de DOIs**: DOI de la página y DOI del PDF, comprobación de coincidencia, edición en lote y relleno automático.
 - **Import / Export** en CSV o ZIP (datos + portadas), con exportación incremental y restauración.
 - **Extracción de portada** desde PDF local (Imagick/Ghostscript) o desde Google Drive.
-- **SEO integrado**: verificación de Google, canonical corregido, meta descripción, datos estructurados `Book` y títulos con autor/colectivo (compatible con Yoast SEO).
+- **SEO integrado**: verificación de Google y Bing, canonical corregido, meta descripción, datos estructurados `Book` y títulos con autor/colectivo (compatible con Yoast SEO).
 
 ---
 
@@ -316,7 +316,7 @@ add_filter('inblue_library_featured_limit', function () {
 
 La clase `Inblue_Library_SEO` (`includes/class-seo.php`) se encarga de:
 
-- **Verificación de Google**: la constante `INBLUE_LIBRARY_GOOGLE_VERIFICATION` se imprime como `<meta name="google-site-verification">` en el `<head>`.
+- **Verificación de buscadores**: las constantes `INBLUE_LIBRARY_GOOGLE_VERIFICATION` y `INBLUE_LIBRARY_BING_VERIFICATION` se imprimen como `<meta name="google-site-verification">` y `<meta name="msvalidate.01">` en el `<head>`.
 - **Canonical y `og:url`**: usan la URL real del libro (`/{biblioteca}/{categoría}/{libro}/`), no la antigua `/library/...`.
 - **Meta descripción**: se construye con el subtítulo y el resumen del libro (máx. 160 caracteres). Si hay una descripción manual en Yoast, se respeta.
 - **Título**: `Título - Autor - Categoría - Editorial`. Con varios autores se muestra el primero seguido de **«y colectivo»**. La categoría solo se incluye si el título no supera los 65 caracteres.

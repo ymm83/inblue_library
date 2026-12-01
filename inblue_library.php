@@ -23,6 +23,7 @@ define('INBLUE_LIBRARY_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('INBLUE_LIBRARY_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('INBLUE_LIBRARY_PLUGIN_BASENAME', plugin_basename(__FILE__));
 define('INBLUE_LIBRARY_GOOGLE_VERIFICATION', 'xlbHuO8KXTQ3RJCJhWjmxZJcb_oRGjLpyx5q7AHovIs');
+define('INBLUE_LIBRARY_BING_VERIFICATION', '037FCD5F631665066F9E9A2AF4F6D061');
 
 final class Inblue_Library {
 
@@ -64,6 +65,7 @@ final class Inblue_Library {
         add_action('init', array($this, 'load_textdomain'));
         add_action('admin_init', array($this, 'maybe_flush_rewrite_rules'));
         add_action('wp_head', array($this, 'output_google_verification'));
+        add_action('wp_head', array($this, 'output_bing_verification'));
         register_activation_hook(__FILE__, array($this, 'activate'));
         register_deactivation_hook(__FILE__, array($this, 'deactivate'));
     }
@@ -111,6 +113,10 @@ final class Inblue_Library {
 
     public function output_google_verification() {
         echo '<meta name="google-site-verification" content="' . esc_attr(INBLUE_LIBRARY_GOOGLE_VERIFICATION) . '" />' . "\n";
+    }
+
+    public function output_bing_verification() {
+        echo '<meta name="msvalidate.01" content="' . esc_attr(INBLUE_LIBRARY_BING_VERIFICATION) . '" />' . "\n";
     }
 }
 
