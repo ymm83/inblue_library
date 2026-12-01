@@ -2,7 +2,7 @@
 
 Plugin de WordPress para gestionar el catálogo de libros de **INBLUE Editorial**: portadas, autores múltiples, ISBN, DOI, PDF (subido o alojado en Google Drive), buscador AJAX, visor embebido, importación desde GitBook y backup/restauración.
 
-- **Versión actual:** 1.3.9
+- **Versión actual:** 1.4.0
 - **Text domain:** `inblue-library`
 - **Autor:** YMM by INBLUE Editorial
 - **Sitio:** <https://inblueeditorial.com>
@@ -348,7 +348,7 @@ Todos los filtros de Yoast (`wpseo_*`) solo se aplican si Yoast SEO está activo
 
 ## Estado del proyecto
 
-Versión **1.3.9**. Para cambios de versión, actualiza de forma conjunta:
+Versión **1.4.0**. Para cambios de versión, actualiza de forma conjunta:
 
 1. La cabecera `Version` de `inblue_library.php`.
 2. La constante `INBLUE_LIBRARY_VERSION`.

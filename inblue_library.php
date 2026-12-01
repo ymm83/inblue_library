@@ -3,7 +3,7 @@
  * Plugin Name: INBLUE Library
  * Plugin URI: https://inblueeditorial.com
  * Description: Catálogo de libros con portada, autores múltiples, ISBN, DOI, PDF (subido o Drive), buscador AJAX y visor embebido.
- * Version: 1.3.9
+ * Version: 1.4.0
  * Author: YMM by INBLUE Editorial
  * Author URI: https://inblueeditorial.com
  * Text Domain: inblue-library
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('INBLUE_LIBRARY_VERSION', '1.3.9');
+define('INBLUE_LIBRARY_VERSION', '1.4.0');
 define('INBLUE_LIBRARY_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('INBLUE_LIBRARY_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('INBLUE_LIBRARY_PLUGIN_BASENAME', plugin_basename(__FILE__));
